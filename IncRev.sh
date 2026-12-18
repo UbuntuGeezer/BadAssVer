@@ -1,6 +1,5 @@
 #!/bin/bash
-echo " ** IncRev.sh out-of-date **";exit 1
-# IncRev.sh - Increment Accounting revision in specified version.
+# IncRev.sh - Increment BadAss revision.
 #	12/18/26.	wmk.
 #
 # Usage. bash   IncRev.sh [-h]
@@ -8,13 +7,13 @@ echo " ** IncRev.sh out-of-date **";exit 1
 #	-h = (optional) only display IncRev shell help.
 #
 # Entry.
-#	CurrBKVersion = current BK build level
+#	CurrBAVersion = current BA build level
 #
 # Calls. Procs-Dev/ShowVersions.sh
 #
 # Modification History.
 # ---------------------
-# 12/18/26.	wmk.	original; adapted from AcctngVersion.
+# 12/18/26.	wmk.	original; adapted from BankingVersion.
 #
 # Notes. When the revision level is advanced, the cycle number automatically
 # returns to 0.
@@ -26,12 +25,12 @@ P1=${1,,}
 if [ "${P1:0:1}" == "-" ];then
  option=${P1,,}
  if [ "$option" == "-h" ];then
-  printf "%s\n" "IncRev - Increment revision in specified version."
+  printf "%s\n" "IncRev - Increment BadAss revision."
   printf "%s\n" "IncRev.sh [-h]"
   printf "%s\n" ""
   printf "%s\n" "  -h = (optional) only display IncRev shell help"
   printf "%s\n" ""
-  printf "%s\n" "Results: Curr__Version of specified <type> updated."
+  printf "%s\n" "Results: CurrBAVersion .rev field updated."
   printf "%s\n" ""
   exit 0
  else
@@ -40,9 +39,9 @@ if [ "${P1:0:1}" == "-" ];then
   exit 1
  fi		# have -h
 fi	# have -
-gawk -F "." '{print $1 "." ($2+1) ".0"}' CurrBKVersion > $TEMP_PATH/NewVersion
-cp -pv CurrBKVersion CurrBKVersion.bak
-cp -pv $TEMP_PATH/NewVersion CurrBKVersion
-printf "%s\n" "ver.rev.cyc rev updated in CurrBKVersion."
+gawk -F "." '{print $1 "." ($2+1) ".0"}' CurrBAVersion > $TEMP_PATH/NewVersion
+cp -pv CurrBAVersion CurrBAVersion.bak
+cp -pv $TEMP_PATH/NewVersion CurrBAVersion
+printf "%s\n" "ver.rev.cyc rev updated in CurrBAVersion."
 $codebase/Procs-Dev/ShowVersions.sh
 # end IncRev.sh

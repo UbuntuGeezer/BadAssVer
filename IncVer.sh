@@ -1,6 +1,5 @@
 #!/bin/bash
-echo " ** IncVer.sh out-of-date **";exit 1
-# IncVer.sh - Increment Accounting version in specified type.
+# IncVer.sh - Increment BadAss version.
 #	12/18/26.	wmk.
 #
 # Usage. bash   IncVer.sh [-h]
@@ -8,11 +7,12 @@ echo " ** IncVer.sh out-of-date **";exit 1
 #	-h = (optional) only display IncVer shell help
 #
 # Entry.
-#	CurrBKVersion = current BK build level
+#	CurrBAVersion = current BA build level
 #
 # Exit. vv.nn.mm 'vv' incremented, nn, mm set = 0 in ..Version file
 #
 # Modification History.
+# 12/18/26.	wmk.	(automated) Accounting path fixes (Windows).
 # ---------------------
 # 12/18/26.	wmk.	original code; adapted from AcctngVersion
 #
@@ -25,7 +25,7 @@ P1=${1,,}
 if [ "${P1:0:1}" == "-" ];then
  option=${P1,,}
  if [ "$option" == "-h" ];then
-  printf "%s\n" "IncVer - Increment CurrBKversion."
+  printf "%s\n" "IncVer - Increment CurrBAversion."
   printf "%s\n" "IncVer.sh [-h]"
   printf "%s\n" ""
   printf "%s\n" "  -h = (optional) only display IncVer shell help"
@@ -37,9 +37,9 @@ if [ "${P1:0:1}" == "-" ];then
   exit 1
  fi		# have -h
 fi	# have -
-gawk -F "." '{newver=$1+1;print newver ".0.0"}' CurrBKVersion > $TEMP_PATH/NewVersion
-cp -pv CurrBKVersion CurrBKVersion.bak
-cp -pv $TEMP_PATH/NewVersion CurrBKVersion
-printf "%s\n" "ver.rev.cyc rev updated in CurrBKVersion."
+gawk -F "." '{newver=$1+1;print newver ".0.0"}' CurrBAVersion > $TEMP_PATH/NewVersion
+cp -pv CurrBAVersion CurrBAVersion.bak
+cp -pv $TEMP_PATH/NewVersion CurrBAVersion
+printf "%s\n" "ver.rev.cyc rev updated in CurrBAVersion."
 $codebase/Procs-Dev/ShowVersions.sh
 # end IncVer.sh

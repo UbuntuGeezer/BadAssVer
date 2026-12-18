@@ -1,26 +1,19 @@
 #!/bin/bash
-echo " ** IncCyc.sh out-of-date **";exit 1
-# IncCyc.sh - Increment cycle in specified version.
+# IncCyc.sh - Increment cycle in BadAss version.
 #	12/18/26.	wmk.
 #.
 # Usage. bash   IncCyc.sh [-h]
 #
-#	-h = only display IncCyc shell help
-#	<type> = mn|ac|ba|bk|tw
+#	-h = (optional) only display IncCyc shell help
 #
 # Entry.
-#	CurrVersion = current main Accounting build level
-#	CurrACVersion = current AC build level
 #	CurrBAVersion = current BA build level
-#	CurrBKVersion = current BK build level
-#	CurrTWVersion = current TW build level
 #
-# Exit. Curr__Version cycle subfield incremented for appropriate
-#	__ (e.g. 'mn' increments CurrVersion, 'ac' increments CurrACVersion)
+# Exit. CurrBAVersion cycle subfield incremented
 #
 # Modification History.
 # ---------------------
-# 12/18/26.	wmk.	original code; adapted from AcctgVersion.
+# 12/18/26.	wmk.	original code; adapted from BankingVer.
 #
 # [$P1=-h]
 #
@@ -29,12 +22,12 @@ P1=${1,,}
 if [ "${P1:0:1}" == "-" ];then
  option=${P1,,}
  if [ "$option" == "-h" ];then
-  printf "%s\n" "IncCyc - Increment Banking cycle."
+  printf "%s\n" "IncCyc - Increment BadAss cycle."
   printf "%s\n" "IncCyc.sh [-h]"
   printf "%s\n" ""
   printf "%s\n" "  -h = (optional) only display IncCyc shell help"
   printf "%s\n" ""
-  printf "%s\n" "Results: CurrBKVersion cycle subfield incremented"
+  printf "%s\n" "Results: CurrBAVersion cycle subfield incremented"
   printf "%s\n" ""
   exit 0
  else
@@ -48,9 +41,9 @@ if [ -z "$P1" ];then
  printf "%s\n" " missing parameter(s) - abandoned."
  exit 1
 fi
-gawk -F "." '{print $1 "." $2 "." ($3+1)}' CurrBKVersion > $TEMP_PATH/NewVersion
-cp -pv CurrBKVersion CurrBKVersion.bak
-cp -pv $TEMP_PATH/NewVersion CurrBKVersion
-printf "%s\n" "ver.rev.cyc cyc updated in CurrBKVersion."
+gawk -F "." '{print $1 "." $2 "." ($3+1)}' CurrBAVersion > $TEMP_PATH/NewVersion
+cp -pv CurrBAVersion CurrBAVersion.bak
+cp -pv $TEMP_PATH/NewVersion CurrBAVersion
+printf "%s\n" "ver.rev.cyc cyc updated in CurrBAVersion."
 $codebase/Procs-Dev/ShowVersions.sh
 # end IncCyc
