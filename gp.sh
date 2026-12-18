@@ -1,5 +1,5 @@
 #!/bin/bash
-# gp.sh - fast *git push (Windows) BadAss.
+# gp.sh - fast *git push (master) BadAss.
 #	12/18/26.	wmk.
-$sp/LOGMSG " git push origin Windows  # BadAss."
-git push origin Windows
+$sp/LOGMSG " git push origin master  # BadAss."
+git push origin master
