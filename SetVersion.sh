@@ -6,11 +6,11 @@
 #
 #	-h = only display SetVersion shell help
 #	<branch> = branch name (master, Windows, Lenovo, HPChrome)
+#	-f = (optional) force set even if no CurrBAVersion changes
 #
 # Dependencies. The following files contain the build levels for each:
 #	CurrBAVersion = current BadAss library version
 #
-#	-f = force set even if no CurrBAVersion changes
 #
 # Modification History.
 # ---------------------
@@ -29,7 +29,7 @@ if [ "${P1:0:1}" == "-" ];then
   printf "%s\n" ""
   printf "%s\n" "  -h = only display SetVersion shell help"
   printf "%s\n" "  <branch> = branch name (master, CB1, Lenovo, Windows)"
-  printf "%s\n" "  -f = (optional) force change"
+  printf "%s\n" "  -f = (optional)force set even if no CurrBAVersion changes"
   printf "%s\n" ""
   printf "%s\n" "Results: <branch> CurrBAVersion set."
   printf "%s\n" ""
@@ -145,7 +145,8 @@ if [ "$P1" != "master" ];then
     cp -pv config.sh.$SYSID.badass config.sh.$SYSID.badass.bak
 	#  cp -pv $TEMP_PATH/newconfig.sh config.sh.$SYSID.badass
     gawk \
-    '{if($2 ~ "-----.*") {print $0;print"# " ENVIRON["TODAY1"] ".\twmk.\tset BA_BUILD to " ENVIRON["curr_baver"] "."}else print}' $TEMP_PATH/newconfig.sh > config.sh.$SYSID.badass
+    '{if($2 ~ "-----.*") {print $0;print"# " ENVIRON["TODAY1"] ".\twmk.\tset BA_BUILD to " ENVIRON["curr_baver"] "."}else print}' \
+      $TEMP_PATH/newconfig.sh > config.sh.$SYSID.badass
     gawk -F "=" \
     git add .
     git ci -m "*$P1 updated to $curr_baver."
