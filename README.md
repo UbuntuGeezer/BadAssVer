@@ -1,2 +1,2 @@
-# BadAssVer
-BadAss Calc macro library version control
+# BankingVer
+Banking Calc macro library version control
